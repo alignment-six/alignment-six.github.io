@@ -1,0 +1,101 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=5c226fb0-1a83-42d8-9287-1d7014b57042
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. --><meta name="viewport" content="width=device-width,initial-scale=1"><title>動画CTA編集ツール</title><style>*{box-sizing:border-box}body{margin:0;font:15px/1.6 system-ui,sans-serif;background:#edf2f7;color:#172b42}header{padding:18px 24px;background:#142d49;color:white}h1{font-size:21px;margin:0}header p{margin:3px 0 0;color:#dae6f3}main{max-width:1050px;margin:auto;padding:20px;display:grid;grid-template-columns:minmax(280px,1fr) minmax(280px,1fr);gap:22px;align-items:start}.panel{background:white;border:1px solid #d8e1eb;border-radius:15px;padding:20px}.stage{position:relative;width:min(100%,404px);aspect-ratio:404/720;margin:auto;background:#17283a;container-type:inline-size;overflow:hidden}video{width:100%;height:100%;display:block;object-fit:contain}.cta{position:absolute;display:flex;align-items:center;justify-content:center;gap:2cqw;border-radius:999px;border:2px solid #fff5af;text-decoration:none;font-weight:900;line-height:1.05;white-space:nowrap;box-shadow:0 1.3cqw 0 #b98200,0 2.3cqw 2.1cqw #0004,inset 0 1cqw 1cqw #fff9;z-index:3}.cta:focus-visible{outline:3px solid white;outline-offset:3px}.arrow{font-size:.8em;flex:none;border-radius:50%;background:#0002;padding:.1em .32em;color:white}.note{position:absolute;text-align:center;width:100%;left:0;font-size:3.5cqw;font-weight:700;line-height:1.2;z-index:3;pointer-events:none}button,.link{border:0;border-radius:9px;padding:11px 14px;font:inherit;font-weight:700;cursor:pointer;background:#143e6b;color:white;text-decoration:none;text-align:center}button.secondary{background:#e5edf6;color:#143e6b}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.controls{width:min(100%,404px);margin:12px auto;display:grid;gap:8px}.controls input{width:100%}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}label{display:grid;gap:4px;font-size:13px;font-weight:650}.wide{grid-column:1/-1}input,textarea{width:100%;padding:9px;border:1px solid #bbc9d9;border-radius:7px;font:inherit;background:white;color:#172b42}input[type=color]{height:42px;padding:4px}h2{font-size:17px;margin:0 0 12px}.hint{font-size:13px;color:#506277}.status{min-height:24px;font-size:13px;color:#154c79}.public main{display:block;max-width:470px;padding:12px}.public header,.public #editor,.public #jump{display:none}.public .panel{padding:0;background:none;border:0}.public{background:#142d49}.public .controls{color:white}.public .link{background:white;color:#143e6b}.public .controls button{background:#fff;color:#143e6b}@media(max-width:720px){main{grid-template-columns:1fr;padding:12px}.panel{padding:14px}}</style></head><body class="public"><header><h1>動画CTA編集ツール</h1><p>動画をそのまま使い、相談ボタンだけ自由に変更できます。</p></header><main><section class="panel"><div class="stage"><video id="v" playsinline webkit-playsinline preload="auto" src="video.mp4"></video><a class="cta" id="cta"><span id="ctaText"></span><span class="arrow" aria-hidden="true">›</span></a><div id="note" class="note"></div></div><div class="controls"><button id="play">再生</button><input type="range" id="seek" aria-label="再生位置" min="0" max="41.76" step="0.01" value="0"><span id="time"></span><button class="secondary" id="jump">最後のボタンを確認</button><a class="link" id="fallback">公式LINEで相談する</a></div></section><section class="panel" id="editor"><h2>ボタン設定</h2><p class="hint">入力すると即時反映されます。「最後のボタンを確認」で配置をチェックできます。</p><div class="fields"><label class="wide">ボタンの文言<input data-key="text" type="text" ></label><label class="wide">クリック先URL<input data-key="url" type="url" ></label><label class="wide">ボタン下の案内文<input data-key="note" type="text" ></label><label class="">ボタンの色<input data-key="color" type="color" ></label><label class="">文字の色<input data-key="ink" type="color" ></label><label class="">左からの位置（%）<input data-key="x" type="number" min="0" max="95" step="0.1"></label><label class="">上からの位置（%）<input data-key="y" type="number" min="0" max="95" step="0.1"></label><label class="">幅（%）<input data-key="w" type="number" min="10" max="100" step="0.1"></label><label class="">高さ（%）<input data-key="h" type="number" min="3" max="30" step="0.1"></label><label class="">文字サイズ（画面幅比%）<input data-key="font" type="number" min="2" max="15" step="0.1"></label><label class="">表示開始（秒）<input data-key="start" type="number" min="0" max="41.76" step="0.1"></label><label class="">フェード時間（秒）<input data-key="fade" type="number" min="0" max="10" step="0.05"></label></div><div class="actions"><button id="export">公開用HTMLを書き出す</button><button id="save" class="secondary">編集用HTMLを保存</button><button id="reset" class="secondary">初期設定に戻す</button></div><p class="hint">公開用HTMLには動画も内蔵されています。編集画面は表示されません。公開するにはWebサーバーに置いてください。ローカルで開く場合はChrome / Edgeを推奨します。</p></section><p class="status" id="status" role="status"></p></main><script id="config">const INITIAL={"text": "相談はこちら！！", "url": "https://line.me/R/ti/p/@161mgbel", "note": "ボタンを押すと公式LINEに移動します", "color": "#ffda13", "ink": "#073258", "x": 6.435, "y": 68.75, "w": 87.13, "h": 10.56, "start": 37.6, "fade": 0.65, "font": 9.2};</script><script>(function(){
+'use strict';
+const $=id=>document.getElementById(id), v=$('v'), a=$('cta'), note=$('note'), playBtn=$('play'), seek=$('seek'), statusEl=$('status');
+const FALLBACK_VIDEO_URL='https://stars-shiomi-video.netlify.app/video.mp4';
+let s={...INITIAL}, raf=0, seeking=false;
+function setStatus(m){statusEl.textContent=m}
+function validUrl(x){try{const u=new URL(x);return ['https:','http:'].includes(u.protocol)?u.href:''}catch(e){return ''}}
+function dur(){return Number.isFinite(v.duration)&&v.duration>0?v.duration:Number(seek.max)||41.76}
+function apply(){
+  const href=validUrl(s.url)||'#';
+  a.href=href; a.setAttribute('aria-label',s.text+' '+s.note);
+  $('ctaText').textContent=s.text; note.textContent=s.note;
+  Object.assign(a.style,{left:s.x+'%',top:s.y+'%',width:s.w+'%',height:s.h+'%',fontSize:s.font+'cqw',color:s.ink,background:'linear-gradient(180deg,#fff8 0%,transparent 40%,#0001 100%),'+s.color});
+  Object.assign(note.style,{top:(s.y+s.h+1.6)+'%',color:s.ink});
+  $('fallback').href=href; sync();
+}
+function sync(){
+  const t=v.currentTime||0;
+  const opacity=(v.ended||t>=s.start)?(s.fade<=0||v.ended?1:Math.min(1,(t-s.start)/s.fade)):0;
+  a.style.opacity=note.style.opacity=String(opacity);
+  a.style.visibility=note.style.visibility=opacity>0?'visible':'hidden';
+  a.style.pointerEvents=opacity>.03?'auto':'none';
+  a.setAttribute('aria-hidden',opacity>0?'false':'true');
+  a.tabIndex=opacity>0?0:-1;
+  playBtn.textContent=v.ended?'もう一度再生':v.paused?'再生':'一時停止';
+  playBtn.setAttribute('aria-pressed',v.paused?'false':'true');
+  if(!seeking)seek.value=String(t);
+  $('time').textContent=t.toFixed(2)+' 秒 / '+(Number.isFinite(v.duration)?v.duration.toFixed(2):'--')+' 秒';
+}
+function tick(){sync();if(!v.paused&&!v.ended)raf=requestAnimationFrame(tick)}
+v.addEventListener('play',()=>{cancelAnimationFrame(raf);setStatus('');tick()});
+['pause','ended','seeked','seeking','timeupdate','loadedmetadata','durationchange','loadeddata'].forEach(e=>v.addEventListener(e,()=>{if(Number.isFinite(v.duration)&&v.duration>0)seek.max=String(v.duration);sync()}));
+v.addEventListener('error',()=>{const c=v.error&&v.error.code;setStatus('動画を読み込めませんでした（エラーコード: '+(c||'不明')+'）。ページを再読み込みしてください。')});
+function seekTo(t){
+  t=Math.max(0,Math.min(dur(),Number(t)||0));
+  try{if(typeof v.fastSeek==='function'&&!v.paused)v.fastSeek(t);else v.currentTime=t}catch(e){v.currentTime=t}
+  sync();
+}
+playBtn.addEventListener('click',()=>{
+  if(v.paused||v.ended){
+    if(v.ended)v.currentTime=0;
+    let p;
+    try{p=v.play()}catch(e){setStatus('再生できません: '+e.message);return}
+    if(p&&typeof p.then==='function')p.then(()=>setStatus('')).catch(e=>{
+      setStatus(e&&e.name==='NotAllowedError'?'ブラウザが再生をブロックしました。動画の再生ボタン（▶）を押してください。':'再生できません: '+(e&&e.message||e));
+      sync();
+    });
+  }else v.pause();
+});
+seek.addEventListener('pointerdown',()=>{seeking=true});
+seek.addEventListener('input',()=>{seeking=true;seekTo(seek.value)});
+seek.addEventListener('change',()=>{seekTo(seek.value);seeking=false});
+['pointerup','pointercancel','blur'].forEach(e=>seek.addEventListener(e,()=>{seeking=false}));
+$('jump').addEventListener('click',()=>{v.pause();seekTo(Math.min(dur(),s.start+s.fade+.1))});
+for(const el of [a,$('fallback')])el.addEventListener('click',e=>{if(!validUrl(s.url)){e.preventDefault();setStatus('有効な http / https URLを入力してください。')}});
+function fill(){document.querySelectorAll('[data-key]').forEach(e=>e.value=s[e.dataset.key]);apply()}
+document.querySelectorAll('[data-key]').forEach(e=>e.addEventListener('input',()=>{const k=e.dataset.key;if(e.type==='number'&&e.value==='')return;s[k]=e.type==='number'?Math.max(Number(e.min),Math.min(Number(e.max),Number(e.value))):e.value;apply()}));
+$('reset').addEventListener('click',()=>{s={...INITIAL};fill();setStatus('初期設定に戻しました。')});
+function blobToDataUrl(b){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>rej(r.error);r.readAsDataURL(b)})}
+async function videoSrcForExport(){
+  const src=v.getAttribute('src')||'';
+  if(src.startsWith('data:'))return {src,embedded:true};
+  const abs=new URL(src,location.href).href;
+  try{
+    const r=await fetch(abs);if(!r.ok)throw new Error('HTTP '+r.status);
+    const b=await r.blob();
+    return {src:(await blobToDataUrl(b)).replace(/^data:[^;,]*/,'data:video/mp4'),embedded:true};
+  }catch(e){
+    return {src:/^https?:/.test(abs)?abs:FALLBACK_VIDEO_URL,embedded:false};
+  }
+}
+let busy=false;
+async function save(publicMode){
+  if(busy)return;
+  if(!validUrl(s.url)){setStatus('正しいURLを入力してください。');return}
+  busy=true;setStatus('書き出し中です（動画を埋め込んでいます）…');
+  try{
+    const vs=await videoSrcForExport();
+    const doc=document.documentElement.cloneNode(true);
+    doc.querySelector('#config').textContent='const INITIAL='+JSON.stringify(s).replace(/</g,'\\u003c')+';';
+    doc.querySelector('body').className=publicMode?'public':'';
+    doc.querySelector('#status').textContent='';
+    const cv=doc.querySelector('#v');cv.setAttribute('src',vs.src);cv.removeAttribute('style');
+    const blob=new Blob(['<!doctype html>\n'+doc.outerHTML],{type:'text/html;charset=utf-8'});
+    const url=URL.createObjectURL(blob),link=document.createElement('a');
+    link.href=url;link.download=publicMode?'index.html':'LINE_CTA_edit.html';
+    document.body.appendChild(link);link.click();link.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),10000);
+    setStatus((publicMode?'公開用HTMLを書き出しました。':'編集用HTMLを書き出しました。')+(vs.embedded?'（動画内蔵）':'（動画は '+vs.src+' を参照します）'));
+  }catch(e){setStatus('書き出しに失敗しました: '+(e&&e.message||e))}
+  finally{busy=false}
+}
+$('export').addEventListener('click',()=>save(true));
+$('save').addEventListener('click',()=>save(false));
+fill();
+})();
+</script></body></html><script async src="/.netlify/scripts/ar" data-netlify-deploy-id="6b19a3e1011bdc7c8c1ae06f" data-netlify-site-id="5c226fb0-1a83-42d8-9287-1d7014b57042" data-agent-runner-id="6b19a3adfd4ac607d504b171"></script>
+<script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="5c226fb0-1a83-42d8-9287-1d7014b57042" data-app-host="app.netlify.com" data-account-tier="free"></script>
